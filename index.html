@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eliminar cuenta - ClaimVision</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="card">
+    <h1>Solicitud de eliminación de cuenta</h1>
+    <p class="subtitle">
+      Completa este formulario para solicitar la eliminación de tu cuenta de ClaimVision.
+      Tu solicitud será revisada por nuestro equipo y tu cuenta, junto con los datos
+      asociados, será eliminada en un plazo de hasta 30 días.
+    </p>
+
+    <form id="delete-account-form" action="https://formspree.io/f/xnjeqllj" method="POST">
+      <label for="nombre_usuario">Nombre de usuario</label>
+      <input
+        type="text"
+        id="nombre_usuario"
+        name="nombre_usuario"
+        placeholder="Tu nombre de usuario en ClaimVision"
+        required
+      />
+
+      <label for="email">Correo electrónico</label>
+      <input
+        type="email"
+        id="email"
+        name="email"
+        placeholder="tucorreo@ejemplo.com"
+        required
+      />
+
+      <label for="motivo">Motivo de la eliminación</label>
+      <textarea
+        id="motivo"
+        name="motivo"
+        rows="5"
+        placeholder="Cuéntanos por qué deseas eliminar tu cuenta"
+        required
+      ></textarea>
+
+      <input type="hidden" name="_subject" value="Nueva solicitud de eliminación de cuenta - ClaimVision" />
+      <input type="text" name="_gotcha" class="honeypot" tabindex="-1" autocomplete="off" />
+
+      <button type="submit" id="submit-btn">Enviar solicitud</button>
+    </form>
+
+    <div id="form-message" class="form-message" role="status" aria-live="polite"></div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
